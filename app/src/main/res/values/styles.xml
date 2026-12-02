@@ -1,0 +1,21 @@
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+    </style>
+
+    <!-- হোম স্ক্রিনের কালো থিম -->
+    <style name="Theme.FamilyChat.Home" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/chat_bg</item>
+        <item name="android:statusBarColor">@color/chat_bg</item>
+        <item name="android:navigationBarColor">@color/chat_bg</item>
+        <item name="android:textColorPrimary">@color/chat_text</item>
+        <item name="colorAccent">@color/chat_accent</item>
+        <item name="colorControlNormal">@color/chat_text</item>
+    </style>
+
+</resources>

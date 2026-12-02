@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "47804451225",
+    "firebase_url": "https://familybook-ctg379-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "familybook-ctg379",
+    "storage_bucket": "familybook-ctg379.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:47804451225:android:c53bb3b18d1b1c21cd2b08",
+        "android_client_info": {
+          "package_name": "com.familybook.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA5_E0CNHugkG5-qc5jDWeVwkyl4muGHCk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:47804451225:android:d37150eb89b87756cd2b08",
+        "android_client_info": {
+          "package_name": "com.familychat.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA5_E0CNHugkG5-qc5jDWeVwkyl4muGHCk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

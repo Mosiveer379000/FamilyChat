@@ -1,0 +1,44 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 29
+
+    defaultConfig {
+        applicationId "com.familychat.app"
+        minSdkVersion 24
+        targetSdkVersion 29
+        versionCode 1
+        versionName "1.0"
+        multiDexEnabled true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+
+    implementation 'androidx.appcompat:appcompat:1.2.0'
+    implementation 'androidx.recyclerview:recyclerview:1.1.0'
+    implementation 'com.google.android.material:material:1.2.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
+    
+    // === মাল্টিডেক্স ডিপেন্ডেন্সি (প্রয়োজনীয়) ===
+    implementation 'androidx.multidex:multidex:2.0.1'
+
+    // === WebRTC ডিপেন্ডেন্সি (আনলিমিটেড কলিংয়ের মূল ইঞ্জিন) ===
+    implementation 'org.webrtc:google-webrtc:1.0.32006'
+
+    // === Supabase এবং নেটওয়ার্কিংয়ের জন্য প্রয়োজনীয় JSON লাইব্রেরি (যদি প্রয়োজন হয়) ===
+    // এন্ড্রয়েডে বিল্ট-ইন org.json থাকে, তবে অতিরিক্ত নিরাপত্তা ও সাপোর্টের জন্য এটি রাখা ভালো
+}

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.familychat.app">
+
+    <!-- === সাধারণ ও ইন্টারনেট পারমিশন === -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <!-- === ক্যামেরা ও অডিও (কল এবং ছবি তোলার জন্য) === -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!-- === স্টোরেজ পারমিশন (Android ভার্সন অনুযায়ী) === -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+
+    <!-- === নোটিফিকেশন ও কল ব্যাকগ্রাউন্ড সার্ভিস পারমিশন === -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!-- === Blue-Connection (ব্লুটুথে অফলাইন চ্যাট/কল) === -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+
+    <application
+        android:name=".FamilyChatApp"
+        android:allowBackup="true"
+        android:icon="@drawable/ic_family_chat"
+        android:roundIcon="@drawable/ic_family_chat"
+        android:label="Family Chat"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- হোম স্ক্রিন (কালো থিম) -->
+        <activity
+            android:name=".HomeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FamilyChat.Home" />
+
+        <activity
+            android:name=".HighlightPickerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FamilyChat.Home"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Family Book থেকে খোলার প্রবেশপথ -->
+        <activity
+            android:name=".OpenChatActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="familychat" android:host="chat" />
+                <data android:scheme="familychat" android:host="home" />
+            </intent-filter>
+        </activity>
+
+        <!-- চ্যাট স্ক্রিন (কালো থিম; কিবোর্ড উঠলে নিচের বার উপরে ওঠে) -->
+        <activity
+            android:name=".ChatActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FamilyChat.Home"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- চ্যাটের ভিডিও চালায় -->
+        <activity
+            android:name=".VideoPlayerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FamilyChat.Home" />
+            
+        <activity android:name=".SettingsActivity" android:exported="false"
+            android:theme="@style/Theme.FamilyChat.Home"
+            android:windowSoftInputMode="adjustResize" />
+        
+        <activity android:name=".WelcomeActivity" android:exported="false"
+            android:theme="@style/Theme.FamilyChat.Home" />
+            
+        <activity android:name=".SwitchProfileActivity" android:exported="false"
+            android:theme="@style/Theme.FamilyChat.Home" />
+
+        <!-- লগআউট অবস্থায় সেভ করা সব প্রোফাইলের তালিকা -->
+        <activity android:name=".SavedProfilesActivity" android:exported="false"
+            android:theme="@style/Theme.FamilyChat.Home" />
+
+        <!-- নতুন ভার্সনের আপডেট স্ক্রিন (WebView) -->
+        <activity android:name=".UpdateActivity" android:exported="false"
+            android:theme="@style/Theme.FamilyChat.Home" />
+
+        <activity android:name=".MenuActivity" android:exported="false"
+            android:theme="@style/Theme.FamilyChat.Home" />
+
+        <!-- Blue-Connection: কাছের ব্যবহারকারীর সাথে ব্লুটুথে চ্যাট -->
+        <activity android:name=".BlueConnectionActivity" android:exported="false"
+            android:theme="@style/Theme.FamilyChat.Home" />
+
+        <!-- ব্লুটুথ অডিও/ভিডিও কল -->
+        <activity android:name=".BtCallActivity" android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.FamilyChat.Home" />
+
+        <service android:name=".BlueConnectionService" android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <activity
+            android:name=".PlaceholderActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FamilyChat.Home" />
+
+        <!-- কলিং স্ক্রিন (WebRTC ভিডিও/অডিও কল) -->
+        <activity
+            android:name=".CallActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FamilyChat.Home" />
+
+        <!-- ক্যামেরায় ছবি তোলার সাময়িক ফাইল -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.familychat.app.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Family Book-কে না-পড়া মেসেজ সংখ্যা দেয় -->
+        <provider
+            android:name=".BadgeProvider"
+            android:authorities="com.familychat.app.badge"
+            android:exported="true" />
+
+    </application>
+
+</manifest>

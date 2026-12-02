@@ -1,0 +1,5 @@
+<resources>
+    <!-- সারির উচ্চতা স্থির রাখা হয়েছে, যাতে "No more conversation" কতটা জায়গা পাবে হিসাব করা যায় -->
+    <dimen name="conversation_row_height">84dp</dimen>
+    <dimen name="conversation_footer_min">72dp</dimen>
+</resources>

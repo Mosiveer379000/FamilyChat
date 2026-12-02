@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Mosiveer Masud</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --card-bg: #1c1c1e;
+            --text-primary: #ffffff;
+            --text-secondary: #9a9a9a;
+            --hover-bg: #161616;
+            --divider-color: #222222;
+            --input-bg: #2c2c2e;
+            --accent-color: #2d88ff;
+            --bt-color: #0a84ff;
+            --icon-filter: none;
+        }
+
+        body.light-theme {
+            --bg-color: #ffffff;
+            --card-bg: #f0f2f5;
+            --text-primary: #000000;
+            --text-secondary: #65676b;
+            --hover-bg: #f2f2f2;
+            --divider-color: #e4e6eb;
+            --input-bg: #e4e6eb;
+            --icon-filter: invert(1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--bg-color);
+            padding-bottom: 30px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 16px 18px;
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-color);
+            z-index: 10;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            margin-right: 22px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding: 16px 18px 8px;
+        }
+
+        .profile-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px;
+            cursor: pointer;
+        }
+
+        .profile-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 16px;
+            background-color: #333;
+        }
+
+        .profile-info h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .profile-info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .setting-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        .setting-item:active {
+            background-color: var(--hover-bg);
+        }
+
+        .item-left {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            padding-right: 12px;
+        }
+
+        .icon-wrapper {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 18px;
+            flex-shrink: 0;
+        }
+
+        .icon-wrapper img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            filter: var(--icon-filter);
+        }
+
+        .item-text h4 {
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 2px;
+        }
+
+        .item-text p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.3;
+            word-break: break-all;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 3px;
+            left: 0;
+            right: 0;
+            bottom: 3px;
+            background-color: #3a3b3c;
+            transition: .3s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 0px;
+            bottom: -2px;
+            background-color: #8a8d91;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2d88ff55;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+            background-color: var(--accent-color);
+        }
+
+        .divider {
+            height: 1px;
+            background-color: var(--divider-color);
+            margin: 12px 0 4px;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 50;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+            width: 100%;
+            max-width: 480px;
+            border-radius: 18px 18px 0 0;
+            padding: 20px;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideUp 0.25s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            cursor: pointer;
+            border-bottom: 1px solid var(--divider-color);
+        }
+
+        .radio-option:last-child { border-bottom: none; }
+        .radio-option input[type="radio"] {
+            accent-color: var(--accent-color);
+            width: 18px; height: 18px;
+        }
+
+        .ringtone-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .play-preview-btn {
+            background: var(--input-bg);
+            border: none;
+            color: var(--accent-color);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .timer-box {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--input-bg);
+            border-radius: 10px;
+        }
+
+        .timer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .timer-row input[type="time"] {
+            background: var(--bg-color);
+            color: var(--text-primary);
+            border: 1px solid var(--divider-color);
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .username-edit-group {
+            display: flex;
+            align-items: center;
+            background: var(--input-bg);
+            border-radius: 10px;
+            padding: 4px 12px;
+            margin-bottom: 8px;
+            border: 1px solid var(--divider-color);
+            overflow-x: auto;
+        }
+
+        .username-prefix {
+            color: var(--text-secondary);
+            font-size: 13px;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .username-edit-group input {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 14px;
+            padding: 10px 2px;
+            outline: none;
+        }
+
+        #editNamePart { flex: 1; min-width: 70px; }
+        #editNumberPart {
+            width: 50px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+        #editNumberPart:disabled {
+            color: var(--text-secondary);
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .lock-note {
+            font-size: 12px;
+            color: #ff9f0a;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-color);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .bt-header-card {
+            background: #121214;
+            border: 1px solid #262629;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .bt-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #32d74b;
+            margin-top: 3px;
+        }
+
+        .pulse-dot {
+            width: 8px; height: 8px;
+            background-color: #32d74b;
+            border-radius: 50%;
+            animation: pulse 1.4s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+
+        .bt-user-card {
+            background-color: #111113;
+            border: 1px solid #232326;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .bt-user-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .bt-avatar-wrap {
+            position: relative;
+            width: 44px; height: 44px;
+            flex-shrink: 0;
+        }
+
+        .bt-avatar-wrap img {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #2c2c2e;
+        }
+
+        .bt-active-ring {
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 13px; height: 13px;
+            background-color: #0a84ff;
+            border: 2px solid #111113;
+            border-radius: 50%;
+        }
+
+        .bt-user-details {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .bt-username {
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .bt-fullname { color: #b0b0b5; font-size: 12px; margin-top: 1px; }
+        .bt-device-faded {
+            color: #48484d;
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+            margin-top: 3px;
+            opacity: 0.72;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .bt-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .bt-action-btn {
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            border: none;
+            background-color: #222226;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .bt-action-btn:active { background-color: var(--bt-color); }
+
+        .bt-call-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.94);
+            z-index: 90;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 20px 50px;
+            text-align: center;
+        }
+        .bt-call-overlay.active { display: flex; }
+
+        .end-call-btn {
+            width: 64px; height: 64px;
+            border-radius: 50%;
+            background-color: #ff3b30;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .report-textarea {
+            width: 100%;
+            height: 120px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--divider-color);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 14px;
+            outline: none;
+            resize: none;
+            margin-bottom: 12px;
+        }
+
+        .report-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .gallery-upload-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--input-bg);
+            border: 1px solid var(--divider-color);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 13px;
+        }
+
+        #attachedImagePreview {
+            display: none;
+            font-size: 12px;
+            color: #32d74b;
+            margin-top: -6px;
+            margin-bottom: 10px;
+        }
+
+        #toast {
+            visibility: hidden;
+            min-width: 200px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 20px;
+            padding: 10px 18px;
+            position: fixed;
+            z-index: 100;
+            bottom: 30px;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.3s, fadeout 0.3s 2s;
+        }
+
+        @keyframes fadein { from {bottom: 10px; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 10px; opacity: 0;} }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <button class="back-btn" onclick="goBack()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </button>
+        <div class="header-title">Settings</div>
+    </div>
+
+    <div class="section-title">Accounts</div>
+
+    <div class="profile-item" onclick="showToast('Account: Mosiveer Masud')">
+        <div class="profile-left">
+            <img src="profile.jpg" alt="Profile" class="avatar" onerror="this.src='https://via.placeholder.com/46/333333/ffffff?text=MM'">
+            <div class="profile-info">
+                <h3 id="profileName">Mosiveer Masud</h3>
+                <p id="profileSubText">Signed in · @mdmasudalam379</p>
+            </div>
+        </div>
+        <div style="color: var(--text-primary);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+    </div>
+
+    <div class="setting-item" onclick="openModal('darkModeModal')">
+        <div class="item-left">
+            <div class="icon-wrapper">
+                <img src="light_setting.png" alt="Dark mode">
+            </div>
+            <div class="item-text">
+                <h4>Dark mode</h4>
+                <p id="darkModeStatus">System</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="setting-item" onclick="openModal('activeStatusModal')">
+        <div class="item-left">
+            <div class="icon-wrapper">
+                <img src="active_status.png" alt="Active status">
+            </div>
+            <div class="item-text">
+                <h4>Active status</h4>
+                <p id="activeStatusText">On</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="setting-item" onclick="openUsernameModal()">
+        <div class="item-left">
+            <div class="icon-wrapper">
+                <img src="username.png" alt="Username">
+            </div>
+            <div class="item-text">
+                <h4>Username</h4>
+                <p id="usernameLink">https://familybook-25n.pages.dev/mdmasudalam379</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="setting-item" onclick="openModal('notificationsModal')">
+        <div class="item-left">
+            <div class="icon-wrapper">
+                <img src="notifications.png" alt="Notifications">
+            </div>
+            <div class="item-text">
+                <h4>Notifications & sounds</h4>
+                <p>Ringtone, In-app sounds, Call & Typing sounds</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="setting-item" onclick="toggleChatHeads(event)">
+        <div class="item-left">
+            <div class="icon-wrapper">
+                <img src="chat_head.png" alt="Chat heads">
+            </div>
+            <div class="item-text">
+                <h4>Chat heads</h4>
+            </div>
+        </div>
+        <label class="switch">
+            <input type="checkbox" id="chatHeadsToggle" onchange="chatHeadChanged()">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="setting-item" onclick="openModal('privacyModal')">
+        <div class="item-left">
+            <div class="icon-wrapper">
+                <img src="chat_pivracy.png" alt="Privacy & safety">
+            </div>
+            <div class="item-text">
+                <h4>Privacy & safety</h4>
+                <p>Screenshots, Read receipts, Calls & Media control</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="setting-item" onclick="openModal('mediaModal')">
+        <div class="item-left">
+            <div class="icon-wrapper">
+                <img src="media_chat.png" alt="Photos & media">
+            </div>
+            <div class="item-text">
+                <h4>Photos & media</h4>
+                <p id="mediaStatusText">Auto-save to phone: Off</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="setting-item" onclick="openBlueConnection()">
+        <div class="item-left">
+            <div class="icon-wrapper">
+                <img src="blue_connection.png" alt="Blue-Connection">
+            </div>
+            <div class="item-text">
+                <h4>Blue-Connection</h4>
+                <p id="btSubtitleText">Chat, Audio Call, Video Call, Send files via Bluetooth.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-title">Safety</div>
+
+    <div class="setting-item" onclick="openModal('reportModal')">
+        <div class="item-left">
+            <div class="icon-wrapper">
+                <img src="report.png" alt="Report">
+            </div>
+            <div class="item-text">
+                <h4>Report technical problem</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="setting-item" onclick="showToast('Opening Help Center...')">
+        <div class="item-left">
+            <div class="icon-wrapper">
+                <img src="help_support.png" alt="Help">
+            </div>
+            <div class="item-text">
+                <h4>Help</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ১. Dark Mode Modal -->
+<div class="modal-overlay" id="darkModeModal" onclick="closeOnOverlay(event, 'darkModeModal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span>Dark mode</span>
+            <button class="close-modal" onclick="closeModal('darkModeModal')">&times;</button>
+        </div>
+
+        <label class="radio-option">
+            <span>On</span>
+            <input type="radio" name="darkModeOpt" value="On" onchange="selectDarkMode(this.value)">
+        </label>
+        <label class="radio-option">
+            <span>Off</span>
+            <input type="radio" name="darkModeOpt" value="Off" onchange="selectDarkMode(this.value)">
+        </label>
+        <label class="radio-option">
+            <span>System</span>
+            <input type="radio" name="darkModeOpt" value="System" checked onchange="selectDarkMode(this.value)">
+        </label>
+        <label class="radio-option">
+            <span>Off until I turn it back on</span>
+            <input type="radio" name="darkModeOpt" value="Off until I turn it back on" onchange="selectDarkMode(this.value)">
+        </label>
+        <label class="radio-option">
+            <span>Custom Timer</span>
+            <input type="radio" name="darkModeOpt" value="Timer" onchange="selectDarkMode(this.value)">
+        </label>
+
+        <div class="timer-box" id="timerSettings">
+            <div class="timer-row">
+                <span>Start Dark Mode:</span>
+                <input type="time" id="darkStartTime" value="20:00">
+            </div>
+            <div class="timer-row">
+                <span>End Dark Mode:</span>
+                <input type="time" id="darkEndTime" value="06:00">
+            </div>
+            <button class="btn-primary" onclick="applyDarkTimer()">Save Timer</button>
+        </div>
+    </div>
+</div>
+
+<!-- ২. Active Status Modal -->
+<div class="modal-overlay" id="activeStatusModal" onclick="closeOnOverlay(event, 'activeStatusModal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span>Active status</span>
+            <button class="close-modal" onclick="closeModal('activeStatusModal')">&times;</button>
+        </div>
+        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">
+            Show when you're active or recently active on this profile.
+        </p>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+            <span style="font-size: 16px;">Show when you're active</span>
+            <label class="switch">
+                <input type="checkbox" id="activeStatusSwitch" checked onchange="updateActiveStatus()">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+</div>
+
+<!-- ৩. Username Edit Modal -->
+<div class="modal-overlay" id="usernameModal" onclick="closeOnOverlay(event, 'usernameModal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span>Edit Username</span>
+            <button class="close-modal" onclick="closeModal('usernameModal')">&times;</button>
+        </div>
+        
+        <div class="username-edit-group">
+            <span class="username-prefix">https://familybook-25n.pages.dev/</span>
+            <input type="text" id="editNamePart" placeholder="username">
+            <input type="number" id="editNumberPart" value="379">
+        </div>
+
+        <p class="lock-note" id="numberLockMsg"></p>
+
+        <button class="btn-primary" onclick="saveUsername()">Save Username</button>
+    </div>
+</div>
+
+<!-- ৪. Notifications & Sounds Modal -->
+<div class="modal-overlay" id="notificationsModal" onclick="closeOnOverlay(event, 'notificationsModal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span>Notifications & sounds</span>
+            <button class="close-modal" onclick="closeModal('notificationsModal')">&times;</button>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--divider-color);">
+            <span style="font-size: 16px; font-weight: 500;">Notifications On</span>
+            <label class="switch">
+                <input type="checkbox" id="notifMainToggle" checked onchange="updateNotifSetting('main')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--divider-color);">
+            <span style="font-size: 15px;">Notes</span>
+            <label class="switch">
+                <input type="checkbox" id="notifNotesToggle" onchange="updateNotifSetting('notes')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--divider-color);">
+            <span style="font-size: 15px;">Instants</span>
+            <label class="switch">
+                <input type="checkbox" id="notifInstantsToggle" onchange="updateNotifSetting('instants')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div style="padding: 12px 0; border-bottom: 1px solid var(--divider-color); cursor: pointer;" onclick="showToast('Ringtone: Messenger Default Selected')">
+            <div style="font-size: 15px; font-weight: 500;">Ringtone</div>
+            <div style="font-size: 13px; color: var(--text-secondary); margin-top: 2px;">Messenger</div>
+        </div>
+
+        <!-- Android Default Incoming Call Ringtones Option -->
+        <div style="padding: 12px 0; border-bottom: 1px solid var(--divider-color); cursor: pointer;" onclick="openAndroidRingtones()">
+            <div style="font-size: 15px; font-weight: 500;">Incoming Call Sound</div>
+            <div style="font-size: 13px; color: var(--accent-color); margin-top: 2px;" id="selectedCallRingtoneText">Hello Moto (Default System Tone)</div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--divider-color);">
+            <span style="font-size: 15px;">Vibrate on ring</span>
+            <label class="switch">
+                <input type="checkbox" id="vibrateRingToggle" checked onchange="updateNotifSetting('vibrate')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--divider-color);">
+            <span style="font-size: 15px;">In-app sounds</span>
+            <label class="switch">
+                <input type="checkbox" id="inAppSoundsToggle" onchange="updateNotifSetting('inApp')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--divider-color);">
+            <div>
+                <span style="font-size: 15px;">Typing Sound</span>
+                <p style="font-size: 12px; color: var(--text-secondary);">Sound when typing message</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="typingSoundToggle" checked onchange="updateNotifSetting('typing')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--divider-color);">
+            <div>
+                <span style="font-size: 15px;">Send Message Sound</span>
+                <p style="font-size: 12px; color: var(--text-secondary);">Sound when message is sent</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="sendSoundToggle" checked onchange="updateNotifSetting('send')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--divider-color);">
+            <div>
+                <span style="font-size: 15px;">SMS Sound</span>
+                <p style="font-size: 12px; color: var(--text-secondary);">Incoming SMS notification sound</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="smsSoundToggle" checked onchange="updateNotifSetting('sms')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--divider-color);">
+            <div>
+                <span style="font-size: 15px;">Notification previews</span>
+                <p style="font-size: 12px; color: var(--text-secondary);">Show name and message</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="notifPreviewToggle" checked onchange="updateNotifSetting('preview')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--divider-color);">
+            <div>
+                <span style="font-size: 15px;">Message reminders</span>
+                <p style="font-size: 12px; color: var(--text-secondary);">Reminders for unreplied messages</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="msgRemindersToggle" checked onchange="updateNotifSetting('msgReminders')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+            <div>
+                <span style="font-size: 15px;">Unwatched reminders</span>
+                <p style="font-size: 12px; color: var(--text-secondary);">Reminders about unwatched content</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="unwatchedRemindersToggle" checked onchange="updateNotifSetting('unwatched')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+    </div>
+</div>
+
+<!-- অ্যান্ড্রয়েড ডিফল্ট রিংটোন সিলেকশন মডাল (প্রথমে ডিফল্ট রিংটোন যুক্ত করা হয়েছে) -->
+<div class="modal-overlay" id="androidRingtonesModal" onclick="closeOnOverlay(event, 'androidRingtonesModal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span>Android Default Ringtones</span>
+            <button class="close-modal" onclick="closeModal('androidRingtonesModal')">&times;</button>
+        </div>
+        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 10px;">
+            Select default incoming call ringtone from your device system:
+        </p>
+
+        <!-- লিস্টের শুরুতে ডিফল্ট টোন[span_0](start_span)[span_0](end_span) -->
+        <label class="radio-option" onclick="selectAndroidRingtone('Hello Moto (Default System Tone)', 'moto')">
+            <div class="ringtone-left">
+                <button type="button" class="play-preview-btn" onclick="event.stopPropagation(); playRingtonePreview('moto')">▶</button>
+                <div>
+                    <span style="font-weight: 600; color: var(--accent-color);">Hello Moto (Default)</span>
+                    <div style="font-size: 11px; color: var(--text-secondary);">Default System Melody</div>
+                </div>
+            </div>
+            <input type="radio" name="androidRingtoneOpt" checked>
+        </label>
+
+        <label class="radio-option" onclick="selectAndroidRingtone('Over the Horizon (Samsung)', 'samsung')">
+            <div class="ringtone-left">
+                <button type="button" class="play-preview-btn" onclick="event.stopPropagation(); playRingtonePreview('samsung')">▶</button>
+                <span>Over the Horizon (Samsung)</span>
+            </div>
+            <input type="radio" name="androidRingtoneOpt">
+        </label>
+
+        <label class="radio-option" onclick="selectAndroidRingtone('Google Pixel (Hello)', 'pixel')">
+            <div class="ringtone-left">
+                <button type="button" class="play-preview-btn" onclick="event.stopPropagation(); playRingtonePreview('pixel')">▶</button>
+                <span>Google Pixel (Hello)</span>
+            </div>
+            <input type="radio" name="androidRingtoneOpt">
+        </label>
+
+        <label class="radio-option" onclick="selectAndroidRingtone('Xiaomi Mi Remix', 'xiaomi')">
+            <div class="ringtone-left">
+                <button type="button" class="play-preview-btn" onclick="event.stopPropagation(); playRingtonePreview('xiaomi')">▶</button>
+                <span>Xiaomi Mi Remix</span>
+            </div>
+            <input type="radio" name="androidRingtoneOpt">
+        </label>
+
+        <label class="radio-option" onclick="selectAndroidRingtone('Classic Bell (Android Default)', 'bell')">
+            <div class="ringtone-left">
+                <button type="button" class="play-preview-btn" onclick="event.stopPropagation(); playRingtonePreview('bell')">▶</button>
+                <span>Classic Bell (Android Default)</span>
+            </div>
+            <input type="radio" name="androidRingtoneOpt">
+        </label>
+
+        <label class="radio-option" onclick="selectAndroidRingtone('Chimes & Marimba', 'chimes')">
+            <div class="ringtone-left">
+                <button type="button" class="play-preview-btn" onclick="event.stopPropagation(); playRingtonePreview('chimes')">▶</button>
+                <span>Chimes & Marimba</span>
+            </div>
+            <input type="radio" name="androidRingtoneOpt">
+        </label>
+
+        <button class="btn-primary" onclick="closeModal('androidRingtonesModal')" style="margin-top: 14px;">Confirm Ringtone</button>
+    </div>
+</div>
+
+<!-- ৫. Photos & Media Modal -->
+<div class="modal-overlay" id="mediaModal" onclick="closeOnOverlay(event, 'mediaModal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span>Photos & media</span>
+            <button class="close-modal" onclick="closeModal('mediaModal')">&times;</button>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+            <div style="padding-right: 12px;">
+                <h4 style="font-size: 16px; font-weight: 500; margin-bottom: 4px;">Save photos & videos</h4>
+                <p style="font-size: 13px; color: var(--text-secondary);">Automatically save incoming photos and media files to your phone's gallery.</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="autoSaveMediaSwitch" onchange="updateMediaAutoSave()">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+</div>
+
+<!-- ৬. Privacy & Safety Settings Modal -->
+<div class="modal-overlay" id="privacyModal" onclick="closeOnOverlay(event, 'privacyModal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span>Privacy & Safety Settings</span>
+            <button class="close-modal" onclick="closeModal('privacyModal')">&times;</button>
+        </div>
+
+        <div style="padding: 12px 0; border-bottom: 1px solid var(--divider-color);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <span style="font-size: 15px; font-weight: 500;">Prevent Screenshots</span>
+                <label class="switch">
+                    <input type="checkbox" id="preventScreenshotSwitch" onchange="updatePrivacySetting('screenshot')">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.3;">Turn this setting on to prevent anyone from taking screenshots.</p>
+        </div>
+
+        <div style="padding: 12px 0; border-bottom: 1px solid var(--divider-color);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <span style="font-size: 15px; font-weight: 500;">Read Receipts</span>
+                <label class="switch">
+                    <input type="checkbox" id="readReceiptSwitch" checked onchange="updatePrivacySetting('readReceipt')">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.3;">Let others know when you have read their messages.</p>
+        </div>
+
+        <div style="padding: 12px 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <span style="font-size: 15px; font-weight: 500;">Allow Calls (Audio & Video)</span>
+                <label class="switch">
+                    <input type="checkbox" id="allowCallsSwitch" checked onchange="updatePrivacySetting('calls')">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.3;">Block or allow incoming video and audio calls.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ৭. Blue-Connection Modal -->
+<div class="modal-overlay" id="blueConnectionModal" onclick="closeOnOverlay(event, 'blueConnectionModal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span style="display:flex; align-items:center; gap:8px;">
+                <img src="blue_connection.png" style="width:22px; height:22px; filter: var(--icon-filter);">
+                Blue-Connection
+            </span>
+            <button class="close-modal" onclick="closeModal('blueConnectionModal')">&times;</button>
+        </div>
+
+        <div class="bt-header-card">
+            <div>
+                <div style="font-size: 15px; font-weight: 600; color: #fff;">Bluetooth Discovery</div>
+                <div class="bt-status-badge" id="btLiveBadge" style="display: none;">
+                    <span class="pulse-dot"></span> Active on Bluetooth (@<span id="myBtHandle">mdmasudalam379</span>)
+                </div>
+                <div id="btOffHint" style="font-size: 12px; color: #8e8e93; margin-top: 2px;">
+                    Turn on to connect with nearby Family Chat users
+                </div>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="btSystemSwitch" onchange="toggleBluetoothSystem()">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div id="btUsersSection" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <span style="font-size: 13px; color: #9a9a9a; font-weight: 600;">NEARBY ACTIVE USERS</span>
+                <button onclick="scanBluetoothDevices()" style="background:none; border:none; color:#2d88ff; font-size:12px; cursor:pointer;">↻ Scan</button>
+            </div>
+            <div id="btUserList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ৮. Report Technical Problem Modal -->
+<div class="modal-overlay" id="reportModal" onclick="closeOnOverlay(event, 'reportModal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span>Report technical problem</span>
+            <button class="close-modal" onclick="closeModal('reportModal')">&times;</button>
+        </div>
+        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">
+            Describe the error or technical issue you are experiencing.
+        </p>
+
+        <textarea id="reportText" class="report-textarea" placeholder="Explain what happened..."></textarea>
+
+        <div class="report-toolbar">
+            <label class="gallery-upload-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                <span>Add Screenshot</span>
+                <input type="file" id="screenshotInput" accept="image/*" style="display: none;" onchange="handleScreenshotUpload(event)">
+            </label>
+        </div>
+        
+        <div id="attachedImagePreview">✓ Screenshot attached</div>
+
+        <button class="btn-primary" onclick="submitReport()">Send Report</button>
+    </div>
+</div>
+
+<!-- ব্লুটুথ কলিং স্ক্রিন -->
+<div class="bt-call-overlay" id="btCallOverlay">
+    <div style="margin-top: 20px;">
+        <div style="font-size: 13px; color: #0a84ff; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px;" id="btCallTypeLabel">
+            BLUETOOTH AUDIO CALL
+        </div>
+        <img id="callUserAvatar" src="" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 2px solid #0a84ff; margin-bottom: 14px;">
+        <h2 id="callUserName" style="color: #ffffff; font-size: 22px; margin-bottom: 4px;">@username</h2>
+        <p id="callDeviceFaded" style="color: #48484d; font-size: 11px; opacity: 0.75;">Device Name • Bluetooth</p>
+        <p id="callTimerText" style="color: #32d74b; font-size: 14px; margin-top: 14px;">Connecting via Bluetooth...</p>
+    </div>
+
+    <div style="display: flex; gap: 24px; align-items: center;">
+        <button class="end-call-btn" onclick="endBluetoothCall()">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"></path>
+                <line x1="23" y1="1" x2="1" y2="23"></line>
+            </svg>
+        </button>
+    </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+    let currentNamePart = "mdmasudalam";
+    let currentNumberPart = 379;
+    let attachedFile = null;
+    let audioCtx = null;
+
+    let nearbyBtUsers = [
+        { username: "tanvir_ctg104", fullName: "Tanvir Ahmed", deviceName: "Samsung Galaxy A54 • Bluetooth Active", avatar: "https://via.placeholder.com/44/2d88ff/ffffff?text=TA" },
+        { username: "sadia_islam209", fullName: "Sadia Islam", deviceName: "Redmi Note 11 • Bluetooth Active", avatar: "https://via.placeholder.com/44/32d74b/ffffff?text=SI" },
+        { username: "rakibul_hasan88", fullName: "Rakibul Hasan", deviceName: "Realme C55 • Bluetooth Active", avatar: "https://via.placeholder.com/44/ff9f0a/ffffff?text=RH" }
+    ];
+
+    function openModal(id) {
+        document.getElementById(id).classList.add('active');
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('active');
+    }
+
+    function closeOnOverlay(event, id) {
+        if (event.target.id === id) {
+            closeModal(id);
+        }
+    }
+
+    // অ্যান্ড্রয়েড ডিফল্ট রিংটোন মডাল খোলার ফাংশন
+    function openAndroidRingtones() {
+        openModal('androidRingtonesModal');
+        playRingtonePreview('moto'); // ডিফল্ট মেলোডি প্রিভিউ প্লে হবে[span_1](start_span)[span_1](end_span)
+    }
+
+    // রিংটোন সিলেকশন হ্যান্ডলার
+    function selectAndroidRingtone(ringtoneName, toneKey) {
+        document.getElementById('selectedCallRingtoneText').innerText = ringtoneName;
+        if (toneKey) playRingtonePreview(toneKey);
+        showToast("Ringtone updated: " + ringtoneName);
+        if (window.AndroidInterface && window.AndroidInterface.setSystemRingtone) {
+            window.AndroidInterface.setSystemRingtone(ringtoneName);
+        }
+    }
+
+    // বিল্ট-ইন মেলোডি প্রিভিউ প্লেয়ার (প্রদত্ত ডিফল্ট রিংটোন সুরসহ)[span_2](start_span)[span_2](end_span)
+    function playRingtonePreview(type) {
+        try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const melodies = {
+                // প্রদত্ত অডিওর সুর (C5 - G5 - E5 - C5 - G5 - A5 - G5 মেলোডি)[span_3](start_span)[span_3](end_span)
+                moto: [
+                    { f: 523.25, t: 0.0, d: 0.14 },
+                    { f: 783.99, t: 0.15, d: 0.14 },
+                    { f: 659.25, t: 0.30, d: 0.18 },
+                    { f: 523.25, t: 0.55, d: 0.14 },
+                    { f: 783.99, t: 0.70, d: 0.14 },
+                    { f: 880.00, t: 0.85, d: 0.14 },
+                    { f: 783.99, t: 1.00, d: 0.30 }
+                ],
+                samsung: [
+                    { f: 440.00, t: 0.0, d: 0.18 },
+                    { f: 587.33, t: 0.20, d: 0.18 },
+                    { f: 659.25, t: 0.40, d: 0.18 },
+                    { f: 880.00, t: 0.60, d: 0.35 }
+                ],
+                pixel: [
+                    { f: 659.25, t: 0.0, d: 0.15 },
+                    { f: 783.99, t: 0.18, d: 0.15 },
+                    { f: 1046.50, t: 0.36, d: 0.25 }
+                ],
+                xiaomi: [
+                    { f: 523.25, t: 0.0, d: 0.12 },
+                    { f: 659.25, t: 0.15, d: 0.12 },
+                    { f: 783.99, t: 0.30, d: 0.12 },
+                    { f: 659.25, t: 0.45, d: 0.20 }
+                ],
+                bell: [
+                    { f: 987.77, t: 0.0, d: 0.10 },
+                    { f: 1318.51, t: 0.12, d: 0.25 },
+                    { f: 987.77, t: 0.45, d: 0.10 },
+                    { f: 1318.51, t: 0.57, d: 0.25 }
+                ],
+                chimes: [
+                    { f: 587.33, t: 0.0, d: 0.15 },
+                    { f: 739.99, t: 0.18, d: 0.15 },
+                    { f: 880.00, t: 0.36, d: 0.25 }
+                ]
+            };
+
+            const notes = melodies[type] || melodies.moto;
+            const now = audioCtx.currentTime;
+
+            notes.forEach(note => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(note.f, now + note.t);
+
+                gain.gain.setValueAtTime(0.001, now + note.t);
+                gain.gain.exponentialRampToValueAtTime(0.25, now + note.t + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + note.t + note.d);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + note.t);
+                osc.stop(now + note.t + note.d + 0.05);
+            });
+        } catch (e) {
+            console.log("Audio preview error:", e);
+        }
+    }
+
+    function selectDarkMode(val) {
+        const timerBox = document.getElementById('timerSettings');
+        const statusText = document.getElementById('darkModeStatus');
+
+        if (val === 'Timer') {
+            timerBox.style.display = 'block';
+            return;
+        } else {
+            timerBox.style.display = 'none';
+        }
+
+        statusText.innerText = val;
+        if (val === 'Off' || val === 'Off until I turn it back on') {
+            document.body.classList.add('light-theme');
+        } else {
+            document.body.classList.remove('light-theme');
+        }
+        closeModal('darkModeModal');
+        showToast("Dark mode: " + val);
+    }
+
+    function applyDarkTimer() {
+        const start = document.getElementById('darkStartTime').value;
+        const end = document.getElementById('darkEndTime').value;
+        document.getElementById('darkModeStatus').innerText = `Scheduled (${start} - ${end})`;
+        closeModal('darkModeModal');
+        showToast(`Dark mode scheduled: ${start} to ${end}`);
+    }
+
+    function updateActiveStatus() {
+        const isChecked = document.getElementById('activeStatusSwitch').checked;
+        document.getElementById('activeStatusText').innerText = isChecked ? "On" : "Off";
+        showToast(isChecked ? "Active status: On" : "Active status: Off");
+    }
+
+    function openUsernameModal() {
+        const nameInput = document.getElementById('editNamePart');
+        const numInput = document.getElementById('editNumberPart');
+        const lockMsg = document.getElementById('numberLockMsg');
+
+        nameInput.value = currentNamePart;
+        numInput.value = currentNumberPart;
+
+        if (currentNumberPart <= 1000) {
+            numInput.disabled = true;
+            lockMsg.innerText = `🔒 Number (${currentNumberPart}) is locked until it crosses 1000. You can edit the name only.`;
+        } else {
+            numInput.disabled = false;
+            lockMsg.innerText = `🔓 Number is above 1000! You can edit both name and number.`;
+            lockMsg.style.color = "#32d74b";
+        }
+        openModal('usernameModal');
+    }
+
+    function saveUsername() {
+        const newName = document.getElementById('editNamePart').value.trim().replace(/[^a-zA-Z0-9._]/g, '');
+        const numInput = document.getElementById('editNumberPart');
+
+        if (!newName) {
+            showToast("Name cannot be empty!");
+            return;
+        }
+
+        currentNamePart = newName;
+        if (currentNumberPart > 1000 && !numInput.disabled) {
+            const parsedNum = parseInt(numInput.value, 10);
+            if (!isNaN(parsedNum) && parsedNum > 1000) {
+                currentNumberPart = parsedNum;
+            } else {
+                showToast("Number must be greater than 1000!");
+                return;
+            }
+        }
+
+        const fullUsername = `${currentNamePart}${currentNumberPart}`;
+        const fullUrl = `https://familybook-25n.pages.dev/${fullUsername}`;
+        
+        document.getElementById('usernameLink').innerText = fullUrl;
+        document.getElementById('profileSubText').innerText = `Signed in · @${fullUsername}`;
+        document.getElementById('myBtHandle').innerText = fullUsername;
+
+        closeModal('usernameModal');
+        showToast("Username updated successfully!");
+    }
+
+    function updateNotifSetting(type) {
+        let msg = "";
+        if (type === 'main') msg = document.getElementById('notifMainToggle').checked ? "Notifications turned On" : "Notifications turned Off";
+        else if (type === 'notes') msg = document.getElementById('notifNotesToggle').checked ? "Notes notifications On" : "Notes notifications Off";
+        else if (type === 'instants') msg = document.getElementById('notifInstantsToggle').checked ? "Instants On" : "Instants Off";
+        else if (type === 'vibrate') msg = document.getElementById('vibrateRingToggle').checked ? "Vibrate on ring enabled" : "Vibrate on ring disabled";
+        else if (type === 'inApp') msg = document.getElementById('inAppSoundsToggle').checked ? "In-app sounds enabled" : "In-app sounds disabled";
+        else if (type === 'typing') msg = document.getElementById('typingSoundToggle').checked ? "Typing sound enabled" : "Typing sound disabled";
+        else if (type === 'send') msg = document.getElementById('sendSoundToggle').checked ? "Send sound enabled" : "Send sound disabled";
+        else if (type === 'sms') msg = document.getElementById('smsSoundToggle').checked ? "SMS sound enabled" : "SMS sound disabled";
+        else if (type === 'preview') msg = document.getElementById('notifPreviewToggle').checked ? "Notification previews enabled" : "Notification previews disabled";
+        else if (type === 'msgReminders') msg = document.getElementById('msgRemindersToggle').checked ? "Message reminders enabled" : "Message reminders disabled";
+        else if (type === 'unwatched') msg = document.getElementById('unwatchedRemindersToggle').checked ? "Unwatched reminders enabled" : "Unwatched reminders disabled";
+        
+        showToast(msg);
+    }
+
+    function updateMediaAutoSave() {
+        const isChecked = document.getElementById('autoSaveMediaSwitch').checked;
+        document.getElementById('mediaStatusText').innerText = isChecked ? "Auto-save to phone: On" : "Auto-save to phone: Off";
+        showToast(isChecked ? "Media auto-save enabled" : "Media auto-save disabled");
+    }
+
+    function updatePrivacySetting(type) {
+        let msg = "";
+        if (type === 'screenshot') msg = document.getElementById('preventScreenshotSwitch').checked ? "Screenshot prevention enabled" : "Screenshot prevention disabled";
+        else if (type === 'readReceipt') msg = document.getElementById('readReceiptSwitch').checked ? "Read receipts enabled" : "Read receipts hidden";
+        else if (type === 'calls') msg = document.getElementById('allowCallsSwitch').checked ? "Audio/Video calls allowed" : "Audio/Video calls blocked";
+        showToast(msg);
+    }
+
+    function toggleBluetoothSystem() {
+        const isOn = document.getElementById('btSystemSwitch').checked;
+        const liveBadge = document.getElementById('btLiveBadge');
+        const offHint = document.getElementById('btOffHint');
+        const usersSection = document.getElementById('btUsersSection');
+        const subtitle = document.getElementById('btSubtitleText');
+
+        if (isOn) {
+            liveBadge.style.display = 'inline-flex';
+            offHint.style.display = 'none';
+            usersSection.style.display = 'block';
+            subtitle.innerText = "Bluetooth Active · Discovering nearby Family Chat users";
+            renderBluetoothUsers(nearbyBtUsers);
+            showToast("Blue-Connection turned On");
+        } else {
+            liveBadge.style.display = 'none';
+            offHint.style.display = 'block';
+            usersSection.style.display = 'none';
+            subtitle.innerText = "Chat, Audio Call, Video Call, Send files via Bluetooth.";
+            showToast("Blue-Connection turned Off");
+        }
+    }
+
+    function renderBluetoothUsers(users) {
+        const listEl = document.getElementById('btUserList');
+        listEl.innerHTML = "";
+        users.forEach(user => {
+            const card = document.createElement('div');
+            card.className = 'bt-user-card';
+            card.innerHTML = `
+                <div class="bt-user-left">
+                    <div class="bt-avatar-wrap">
+                        <img src="${user.avatar}" alt="${user.username}">
+                        <span class="bt-active-ring"></span>
+                    </div>
+                    <div class="bt-user-details">
+                        <div class="bt-username">@${user.username}</div>
+                        <div class="bt-fullname">${user.fullName}</div>
+                        <div class="bt-device-faded">${user.deviceName}</div>
+                    </div>
+                </div>
+                <div class="bt-actions">
+                    <button class="bt-action-btn" onclick="startBtAction('chat', '${user.username}', '${user.deviceName}', '${user.avatar}')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </button>
+                    <button class="bt-action-btn" onclick="startBtAction('audio', '${user.username}', '${user.deviceName}', '${user.avatar}')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    </button>
+                </div>
+            `;
+            listEl.appendChild(card);
+        });
+    }
+
+    function scanBluetoothDevices() {
+        showToast("Scanning for active Family Chat Bluetooth users...");
+    }
+
+    let callInterval;
+    function startBtAction(type, username, deviceName, avatar) {
+        if (type === 'chat') {
+            showToast(`Opening Bluetooth Chat with @${username}...`);
+            return;
+        }
+        const overlay = document.getElementById('btCallOverlay');
+        document.getElementById('btCallTypeLabel').innerText = "BLUETOOTH AUDIO CALL";
+        document.getElementById('callUserName').innerText = "@" + username;
+        document.getElementById('callDeviceFaded').innerText = deviceName;
+        document.getElementById('callUserAvatar').src = avatar;
+        document.getElementById('callTimerText').innerText = "Connecting via Bluetooth...";
+        overlay.classList.add('active');
+
+        let sec = 0;
+        clearInterval(callInterval);
+        setTimeout(() => {
+            callInterval = setInterval(() => {
+                sec++;
+                const mins = String(Math.floor(sec / 60)).padStart(2, '0');
+                const secs = String(sec % 60).padStart(2, '0');
+                document.getElementById('callTimerText').innerText = `Connected • ${mins}:${secs}`;
+            }, 1000);
+        }, 1500);
+    }
+
+    function endBluetoothCall() {
+        clearInterval(callInterval);
+        document.getElementById('btCallOverlay').classList.remove('active');
+        showToast("Bluetooth call ended");
+    }
+
+    function handleScreenshotUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+            attachedFile = file;
+            document.getElementById('attachedImagePreview').style.display = 'block';
+            showToast("Screenshot attached successfully!");
+        }
+    }
+
+    function submitReport() {
+        const reportText = document.getElementById('reportText').value.trim();
+        if (!reportText && !attachedFile) {
+            showToast("Please write a description or attach a screenshot!");
+            return;
+        }
+        showToast("Report submitted successfully. Thank you!");
+        document.getElementById('reportText').value = "";
+        document.getElementById('attachedImagePreview').style.display = 'none';
+        attachedFile = null;
+        closeModal('reportModal');
+    }
+
+    function toggleChatHeads(event) {
+        if (event.target.tagName !== 'INPUT' && event.target.className !== 'slider') {
+            const checkbox = document.getElementById("chatHeadsToggle");
+            checkbox.checked = !checkbox.checked;
+            chatHeadChanged();
+        }
+    }
+
+    function chatHeadChanged() {
+        const isChecked = document.getElementById("chatHeadsToggle").checked;
+        showToast(isChecked ? "Chat heads enabled" : "Chat heads disabled");
+    }
+
+    function goBack() {
+        if (window.AndroidInterface && window.AndroidInterface.goBack) {
+            window.AndroidInterface.goBack();
+            return;
+        }
+        if (window.history.length > 1) window.history.back();
+    }
+
+    // Settings > Blue-Connection: অ্যাপের ভেতরে আসল Blue-Connection স্ক্রিন খোলে
+    function openBlueConnection() {
+        if (window.AndroidInterface && window.AndroidInterface.openBlueConnection) {
+            window.AndroidInterface.openBlueConnection();
+        } else {
+            openModal('blueConnectionModal'); // ব্রাউজারে টেস্টের ফলব্যাক
+        }
+    }
+
+    // অ্যাপ থেকে লগইন করা অ্যাকাউন্টের নাম/ইউজারনেম বসায়
+    function setProfile(name, username) {
+        if (name) {
+            document.getElementById('profileName').innerText = name;
+            document.title = 'Settings - ' + name;
+        }
+        if (username) {
+            document.getElementById('profileSubText').innerText = 'Signed in \u00B7 @' + username;
+        }
+    }
+
+    // ফোনের Back বাটন: খোলা পপআপ থাকলে আগে সেটা বন্ধ করে। বন্ধ করলে true ফেরত দেয়
+    function handleNativeBack() {
+        const call = document.getElementById('btCallOverlay');
+        if (call && call.classList.contains('active')) { endBluetoothCall(); return true; }
+        const open = document.querySelectorAll('.modal-overlay.active');
+        if (open.length) { open[open.length - 1].classList.remove('active'); return true; }
+        return false;
+    }
+
+    function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.innerText = message;
+        toast.className = "show";
+        setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 2200);
+    }
+</script>
+
+</body>
+</html>

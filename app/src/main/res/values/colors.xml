@@ -1,0 +1,21 @@
+<resources>
+    <color name="colorPrimary">#008577</color>
+    <color name="colorPrimaryDark">#00574B</color>
+    <color name="colorAccent">#D81B60</color>
+
+    <!-- Home screen (এখন ডার্ক; পরে লাইট মোডের জন্য values-night/ values আলাদা করা যাবে) -->
+    <color name="chat_bg">#000000</color>
+    <color name="chat_text">#FFFFFF</color>
+    <color name="chat_text_sub">#C4C7CC</color>
+    <color name="chat_text_dim">#8A8D91</color>
+    <color name="chat_divider">#2A2A2C</color>
+    <color name="chat_footer_text">#2C2C2E</color>
+    <color name="chat_search_bg">#1C1C1E</color>
+    <color name="chat_search_stroke">#4A4A4D</color>
+    <color name="chat_accent">#2F6BFF</color>
+    <color name="chat_nav_off">#B8BBC0</color>
+    <color name="chat_discard">#F01E0A</color>
+    <color name="chat_ok">#0B55D9</color>
+    <color name="chat_online">#31A24C</color>
+    <color name="chat_circle_bg">#2C2C2E</color>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Continue স্ক্রিনের লোগো (সাময়িক): নিজের লোগো দিতে এই ফাইলটা বদলান বা একই নামে PNG দিন -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="#0A7CFF"
+        android:pathData="M48,4C23.7,4 4,22.4 4,45.2c0,12.9 6.4,24.4 16.4,31.9V92l15,-8.2c4.1,1.1 8.4,1.7 12.6,1.7 24.3,0 44,-18.4 44,-41.2C92,22.4 72.3,4 48,4z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,62 L34,48 C30,44 30,37 35,34 C39,31.5 44,33 48,38 C52,33 57,31.5 61,34 C66,37 66,44 62,48 Z" />
+</vector>

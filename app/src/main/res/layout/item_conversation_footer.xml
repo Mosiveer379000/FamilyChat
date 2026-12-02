@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- তালিকা এক পেজের কম হলে বাকি খালি জায়গা জুড়ে বসে (উচ্চতা কোড থেকে ঠিক হয়) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="0dp">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:background="@color/chat_divider" />
+
+    <TextView
+        android:id="@+id/tvFooter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:text="No more conversation"
+        android:textColor="@color/chat_footer_text"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+</FrameLayout>
