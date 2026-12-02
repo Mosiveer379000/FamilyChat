@@ -1,0 +1,72 @@
+name: Build Release APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 11
+
+      - name: Setup Gradle (cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Set version
+        run: |
+          VC=$((100 + ${{ github.run_number }}))
+          sed -i "s/versionCode .*/versionCode $VC/" app/build.gradle
+          sed -i "s/versionName .*/versionName \"1.${{ github.run_number }}\"/" app/build.gradle
+          grep -n "versionCode\|versionName" app/build.gradle
+
+      - name: Download Gradle (retry up to 3 times)
+        run: |
+          chmod +x gradlew
+          for i in 1 2 3; do
+            echo "Attempt $i"
+            rm -rf ~/.gradle/wrapper/dists/*/*/*.lck ~/.gradle/wrapper/dists/*/*/*.part 2>/dev/null || true
+            if ./gradlew --version; then
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "Gradle download failed after 3 attempts"
+          exit 1
+
+      - name: Build
+        run: ./gradlew assembleRelease
+
+      - name: Sign APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > release.jks
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          APK=$(find app/build/outputs/apk/release -name "*.apk" | head -1)
+          $BT/zipalign -p 4 "$APK" aligned.apk
+          $BT/apksigner sign --ks release.jks \
+            --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEYSTORE_PASSWORD \
+            --key-pass env:KEY_PASSWORD \
+            --out FamilyChat.apk aligned.apk
+          rm release.jks
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          files: FamilyChat.apk
